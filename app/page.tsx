@@ -1,0 +1,6 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import {posts,categories} from '../lib/posts';
+import {Tile} from '../components/ui';
+import Ad from '../components/ad';
+export default function Home(){const p=posts[0];return <div className="wrap py-10"><section className="panel grid md:grid-cols-2 overflow-hidden"><div className="p-8 md:p-14 self-center"><p className="tag">The everyday journal</p><h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight mt-3">Stay curious. Live a little smarter.</h1><p className="text-gray-600 my-5">Explore useful ideas, creative skills and practical guides for the things that matter.</p><Link className="btn" href="/blog">Explore all articles →</Link></div><Image src={p.image} alt={p.imageAlt} width={800} height={450} className="w-full h-full object-cover min-h-64"/></section><div className="flex flex-wrap gap-3 my-8">{categories.map(c=><Link className="panel px-4 py-2 text-sm font-semibold" key={c} href={'/blog?category='+encodeURIComponent(c)}>{c}</Link>)}</div><Ad/><div className="flex justify-between items-center mb-5"><h2 className="text-2xl font-bold">Latest stories</h2><Link href="/blog" className="font-semibold">View all →</Link></div><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{posts.slice(0,9).map(p=><Tile p={p} key={p.slug}/>)}</div></div>}
